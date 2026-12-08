@@ -7,6 +7,7 @@ namespace ProcessDebugger {
 		class GameDataBus;
 	}
 }
+
 namespace ProcessDebugger {
 	namespace Features {
 		enum class FeatureID {

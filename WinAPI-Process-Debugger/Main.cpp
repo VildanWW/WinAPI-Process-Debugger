@@ -37,7 +37,5 @@ int main() {
     if (fd.joinable()) {
         fd.join();
     }
-
-    processHandler.Shutdown();
     return 0;
 }

@@ -23,11 +23,11 @@ namespace ProcessDebugger {
 			HANDLE hProcGame = OpenProcess(PROCESS_ALL_ACCESS, FALSE, procIdGame);
 			
 			if (!hProcGame || hProcGame == INVALID_HANDLE_VALUE) return false;
-
-			hProcess = hProcGame;
-			procId = procIdGame;
+			
 			hwnd = hwndProc;
-
+			procId = procIdGame;
+			hProcess = hProcGame;
+			
 			return true;
 		}
 
@@ -75,10 +75,6 @@ namespace ProcessDebugger {
 			if (hProcess && hProcess != INVALID_HANDLE_VALUE) {
 				CloseHandle(hProcess);
 			}
-
-			hProcess = nullptr;
-			procId = 0;
-			hwnd = nullptr;
 		}
 	}
 }
