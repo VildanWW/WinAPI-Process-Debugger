@@ -11,7 +11,7 @@
 
 <p align="center">
 Привет! Хотел бы вам представить свой первый Open-Source external проект для CS 1.6.<br>
-Данный чит — это проект, с которого я начал свой путь в Reverse Engineering, systems programming и anti-cheat architecture.
+Aurora — это проект, с которого я начал свой путь в Reverse Engineering, systems programming и anti-cheat architecture.
 </p>
 </div>
 
@@ -24,9 +24,18 @@
 * [Анти-читы](#анти-читы)
   * [VAC](#vac)
 * [Функционал](#функционал)
----
+
 ## Особая благодарность
+* [swedz](https://www.youtube.com/@SwedishTwat) - за понятные материалы по основам Reverse Engineering и устройству игровых движков.
+* [unknowncheats](https://www.unknowncheats.me/forum/index.php) - за документацию по структурам игр и помощь сообщества.
 
 
 
+## Поддержка разных ОС
+Проект разработан с использованием WinAPI, поэтому работает исключительно на **Windows 10 / Windows 11**.<br>
 
+* **Windows 10 / 11 (x64)** - поддерживается и протестировано.
+* **Windows 7 / 8** - официально не поддерживается.
+
+> [!NOTE]
+> Aurora не поддерживает **Linux** и **macOS**.
