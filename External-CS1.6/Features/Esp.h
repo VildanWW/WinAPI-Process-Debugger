@@ -6,7 +6,7 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-		class EntityVisualizer : public IBaseFeature {
+		class Esp : public IBaseFeature {
 		private:
 			RECT gRect;
 			HWND ovl;
@@ -19,14 +19,14 @@ namespace ProcessDebugger {
 			int sW;
 			int sH;
 		public:
-			EntityVisualizer();
+			Esp();
 
 			void Initialization();
 
 			void UpDate() override;
 			void MenuRender() override;
 
-			~EntityVisualizer();
+			~Esp();
 		};
 	}
 }

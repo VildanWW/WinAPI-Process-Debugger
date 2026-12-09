@@ -1,4 +1,4 @@
-﻿#include "InputAutomation.h"
+﻿#include "Bhop.h"
 #include "Offsets.h"
 #include "ProcessHandler.h"
 #include <Windows.h>
@@ -6,9 +6,9 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-		InputAutomation::InputAutomation() : IBaseFeature(true, true, FeatureID::BunnyHop), jump(0), air(0) {}
+		Bhop::Bhop() : IBaseFeature(true, true, FeatureID::BunnyHop), jump(0), air(0) {}
 
-		void InputAutomation::UpDate() {
+		void Bhop::UpDate() {
 			if (GetAsyncKeyState(Settings::bhop)) {
 				int airState;
 				if (jump == 0 || air == 0) {
@@ -30,7 +30,7 @@ namespace ProcessDebugger {
 			}
 		}
 
-		void InputAutomation::MenuRender() {}
+		void Bhop::MenuRender() {}
 	}
 }
 

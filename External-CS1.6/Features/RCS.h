@@ -6,12 +6,12 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-		class StabilizationSystem : public IBaseFeature {
+		class RCS : public IBaseFeature {
 		private:
 			float prevPunchZ = 0.0f;
 			float recoilFactor = 1.2f;
 		public:
-			StabilizationSystem();
+			RCS();
 
 			void UpDate() override;
 			void MenuRender() override;

@@ -1,10 +1,10 @@
 ﻿#include <memory>
 #include <thread>
 
-#include "InputAutomation.h"
-#include "VectorController.h"
-#include "StabilizationSystem.h"
-#include "EntityVisualizer.h"
+#include "Bhop.h"
+#include "Aimbot.h"
+#include "RCS.h"
+#include "Esp.h"
 
 #include "FeatureManager.h"
 #include "ProcessHandler.h"
@@ -15,17 +15,17 @@
 namespace ProcessDebugger {
 	namespace Features {
 		FeatureManager::FeatureManager(Core::ProcessHandler* processHandler, Core::GameDataBus* gameDataBus) : processHandler(processHandler), gameDataBus(gameDataBus) {
-			features.push_back(std::make_unique<InputAutomation>());
-			features.push_back(std::make_unique<VectorController>());
-			features.push_back(std::make_unique<StabilizationSystem>());
-			features.push_back(std::make_unique<EntityVisualizer>());
+			features.push_back(std::make_unique<Bhop>());
+			features.push_back(std::make_unique<Aimbot>());
+			features.push_back(std::make_unique<RCS>());
+			features.push_back(std::make_unique<Esp>());
 
 			for (int i = 0; i < features.size(); i++) {
 				features[i]->SetProcessHandler(processHandler);
 				features[i]->SetGameDataBus(gameDataBus);
 
 				if (features[i]->GetFeatureId() == FeatureID::Visualizer) {
-					auto featureWh = static_cast<EntityVisualizer*>(features[i].get());
+					auto featureWh = static_cast<Esp*>(features[i].get());
 					featureWh->Initialization();
 				}
 			}

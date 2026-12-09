@@ -3,10 +3,10 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-		class VectorController : public IBaseFeature {
+		class Aimbot : public IBaseFeature {
 		private:
 		public:
-			VectorController();
+			Aimbot();
 
 			void UpDate() override;
 			void MenuRender() override;

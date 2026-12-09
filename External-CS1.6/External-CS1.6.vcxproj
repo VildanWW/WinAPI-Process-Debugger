@@ -24,7 +24,7 @@
     <ProjectGuid>{a4fd9e78-e4b2-416c-a031-cb07d798b5b1}</ProjectGuid>
     <RootNamespace>ExternalCheatCS16</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>WinAPI-Process-Debugger</ProjectName>
+    <ProjectName>External-CS1.6</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -78,7 +78,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)ImGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Core;$(ProjectDir)Features;$(ProjectDir)Game;$(ProjectDir)Configs;$(ProjectDir)Math;$(ProjectDir)Gui;$(ProjectDir)ImGui</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -94,7 +94,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)ImGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Core;$(ProjectDir)Features;$(ProjectDir)Game;$(ProjectDir)Configs;$(ProjectDir)Math;$(ProjectDir)Gui;$(ProjectDir)ImGui</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -108,6 +108,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Core;$(ProjectDir)Features;$(ProjectDir)Game;$(ProjectDir)Configs;$(ProjectDir)Math;$(ProjectDir)Gui;$(ProjectDir)ImGui</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -123,6 +124,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Core;$(ProjectDir)Features;$(ProjectDir)Game;$(ProjectDir)Configs;$(ProjectDir)Math;$(ProjectDir)Gui;$(ProjectDir)ImGui</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -130,10 +132,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="EntityManager.cpp" />
-    <ClCompile Include="EntityVisualizer.cpp" />
-    <ClCompile Include="FeatureManager.cpp" />
-    <ClCompile Include="GameDataBus.cpp" />
+    <ClCompile Include="Game\EntityManager.cpp" />
+    <ClCompile Include="Features\Esp.cpp" />
+    <ClCompile Include="Core\FeatureManager.cpp" />
+    <ClCompile Include="Core\GameDataBus.cpp" />
     <ClCompile Include="ImGui\imgui.cpp" />
     <ClCompile Include="ImGui\imgui_demo.cpp" />
     <ClCompile Include="ImGui\imgui_draw.cpp" />
@@ -141,19 +143,19 @@
     <ClCompile Include="ImGui\imgui_impl_win32.cpp" />
     <ClCompile Include="ImGui\imgui_tables.cpp" />
     <ClCompile Include="ImGui\imgui_widgets.cpp" />
-    <ClCompile Include="ProjectMath.cpp" />
-    <ClCompile Include="VectorController.cpp" />
-    <ClCompile Include="InputAutomation.cpp" />
+    <ClCompile Include="Math\ProjectMath.cpp" />
+    <ClCompile Include="Features\Aimbot.cpp" />
+    <ClCompile Include="Features\Bhop.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="ProcessHandler.cpp" />
-    <ClCompile Include="StabilizationSystem.cpp" />
+    <ClCompile Include="Core\ProcessHandler.cpp" />
+    <ClCompile Include="Features\RCS.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="EntityManager.h" />
-    <ClInclude Include="EntityVisualizer.h" />
-    <ClInclude Include="FeatureManager.h" />
-    <ClInclude Include="GameDataBus.h" />
-    <ClInclude Include="GameStructures.h" />
+    <ClInclude Include="Game\EntityManager.h" />
+    <ClInclude Include="Features\Esp.h" />
+    <ClInclude Include="Core\FeatureManager.h" />
+    <ClInclude Include="Core\GameDataBus.h" />
+    <ClInclude Include="Game\GameStructures.h" />
     <ClInclude Include="ImGui\imconfig.h" />
     <ClInclude Include="ImGui\imgui.h" />
     <ClInclude Include="ImGui\imgui_impl_dx11.h" />
@@ -162,14 +164,14 @@
     <ClInclude Include="ImGui\imstb_rectpack.h" />
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
-    <ClInclude Include="ProjectMath.h" />
-    <ClInclude Include="VectorController.h" />
-    <ClInclude Include="InputAutomation.h" />
-    <ClInclude Include="IBaseFeature.h" />
-    <ClInclude Include="ProcessHandler.h" />
-    <ClInclude Include="StabilizationSystem.h" />
-    <ClInclude Include="Offsets.h" />
-    <ClInclude Include="Settings.h" />
+    <ClInclude Include="Math\ProjectMath.h" />
+    <ClInclude Include="Features\Aimbot.h" />
+    <ClInclude Include="Features\Bhop.h" />
+    <ClInclude Include="Features\IBaseFeature.h" />
+    <ClInclude Include="Core\ProcessHandler.h" />
+    <ClInclude Include="Features\RCS.h" />
+    <ClInclude Include="Game\Offsets.h" />
+    <ClInclude Include="Configs\Settings.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

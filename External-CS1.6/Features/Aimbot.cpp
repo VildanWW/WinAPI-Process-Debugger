@@ -1,6 +1,6 @@
 ﻿#include <Windows.h>
 
-#include "VectorController.h"
+#include "Aimbot.h"
 #include "Settings.h"
 #include "Offsets.h"
 #include "ProcessHandler.h"
@@ -10,9 +10,9 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-		VectorController::VectorController() : IBaseFeature(true, false, FeatureID::VectorController) {}
+        Aimbot::Aimbot() : IBaseFeature(true, false, FeatureID::VectorController) {}
 
-        void VectorController::UpDate() {
+        void Aimbot::UpDate() {
             if (!(GetAsyncKeyState(Settings::clickAim) & 0x8000)) {
                 gameDataBus->SetLockedTargetIndex(-1);
                 return;
@@ -113,7 +113,7 @@ namespace ProcessDebugger {
             WriteProcessMemory(handler->GetHandle(), (LPVOID)(Offsets::hwBase + Offsets::viewAngles), finalTargetAng, sizeof(finalTargetAng), NULL);
         }
 
-		void VectorController::MenuRender() {}
+		void Aimbot::MenuRender() {}
 	}
 }
 

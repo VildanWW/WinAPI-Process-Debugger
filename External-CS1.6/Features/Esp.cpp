@@ -1,6 +1,6 @@
 ﻿#include <dwmapi.h>
 
-#include "EntityVisualizer.h"
+#include "Esp.h"
 #include "ProcessHandler.h"
 #include "GameStructures.h"
 #include "GameDataBus.h"
@@ -28,9 +28,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 
 namespace ProcessDebugger {
 	namespace Features {
-        EntityVisualizer::EntityVisualizer() : IBaseFeature(true, true, FeatureID::Visualizer) {}
+        Esp::Esp() : IBaseFeature(true, true, FeatureID::Visualizer) {}
 
-        void EntityVisualizer::Initialization() {
+        void Esp::Initialization() {
             HWND gameHwnd = handler->GetHwnd();
 
             GetWindowRect(gameHwnd, &gRect);
@@ -80,7 +80,7 @@ namespace ProcessDebugger {
             ImGui::StyleColorsDark();
         }
 
-        void EntityVisualizer::UpDate() {
+        void Esp::UpDate() {
             MSG msg;
             while (PeekMessageA(&msg, NULL, 0U, 0U, PM_REMOVE)) {
                 TranslateMessage(&msg);
@@ -121,9 +121,9 @@ namespace ProcessDebugger {
             swapChain->Present(1, 0);
         }
 
-        void EntityVisualizer::MenuRender() {}
+        void Esp::MenuRender() {}
 
-        EntityVisualizer::~EntityVisualizer() {
+        Esp::~Esp() {
             ImGui_ImplDX11_Shutdown();
             ImGui_ImplWin32_Shutdown();
             ImGui::DestroyContext();

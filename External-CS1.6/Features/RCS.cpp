@@ -1,13 +1,13 @@
 ﻿#include <Windows.h>
-#include "StabilizationSystem.h"
+#include "RCS.h"
 #include "Settings.h"
 #include "ProcessHandler.h"
 
 namespace ProcessDebugger {
 	namespace Features {
-		StabilizationSystem::StabilizationSystem() : IBaseFeature(false, true, FeatureID::NoRecoil) {}
+		RCS::RCS() : IBaseFeature(false, true, FeatureID::NoRecoil) {}
 
-		void StabilizationSystem::UpDate() {
+		void RCS::UpDate() {
 			//if (GetAsyncKeyState(Settings::clickAim) & 0x8000) {
 			//	float currentPunch;
 			//	ReadProcessMemory(handler->GetHandle(), (LPCVOID)(Offsets::hwBase + Offsets::punch), &currentPunch, sizeof(currentPunch), nullptr);
@@ -29,7 +29,7 @@ namespace ProcessDebugger {
 			//	prevPunchZ = 0.0f;
 			//}
 		}
-		void StabilizationSystem::MenuRender() {}
+		void RCS::MenuRender() {}
 	}
 }
 

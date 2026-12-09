@@ -3,12 +3,12 @@
 
 namespace ProcessDebugger {
 	namespace Features {
-        class InputAutomation : public IBaseFeature {
+        class Bhop : public IBaseFeature {
         private:
             uintptr_t jump;
             uintptr_t air;
         public:
-            InputAutomation();
+            Bhop();
 
             void UpDate() override;
             void MenuRender() override;
