@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include <vector>
 #include <memory>
-#include <condition_variable>
-#include <mutex>
 
 namespace External_Cheat {
 	namespace Features {
@@ -22,9 +20,6 @@ namespace External_Cheat {
 			Core::GameDataBus* gameDataBus = nullptr;
 
 			std::vector<std::unique_ptr<IBaseFeature>> features;
-
-			std::condition_variable cvCycleRun;
-			std::mutex mtxCycleRun;
 		public:
 			FeatureManager(Core::ProcessHandler* processHandler, Core::GameDataBus* gameDataBus);
 			void UpdateLoop();

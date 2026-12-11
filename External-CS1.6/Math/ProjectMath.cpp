@@ -2,7 +2,7 @@
 
 namespace External_Cheat {
     namespace ProjectMath {
-		bool WorldToScreen(const Vector3& pos, const ViewMatrix& viewMatrix, POINT& out, int w, int h, float& dist) {
+		bool WorldToScreen(const Vector3& pos, const ViewMatrix& viewMatrix, POINT& out, int w, int h, float& dist) noexcept {
 			float clipW = pos.x * viewMatrix.m[3] + pos.y * viewMatrix.m[7] + pos.z * viewMatrix.m[11] + viewMatrix.m[15];
 			dist = clipW;
 			if (clipW < 0.1f) return false;

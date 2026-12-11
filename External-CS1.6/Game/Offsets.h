@@ -3,8 +3,8 @@
 
 namespace External_Cheat {
 	namespace Offsets {
-        inline uintptr_t clientBase;
-        inline uintptr_t hwBase;
+        inline uintptr_t clientBase = 0;
+        inline uintptr_t hwBase = 0;
 
         inline uintptr_t positionPlayers = 0;
         inline uintptr_t statePlayers = 0;
@@ -16,9 +16,9 @@ namespace External_Cheat {
         inline uintptr_t responseJump = 0;
         inline uintptr_t flagJump = 0;
 
-        inline void LoadForBuild(int build) {
+        inline void LoadForBuild(int build) noexcept {
             switch (build) {
-                case 10422: // This is build my assembly, because i have set const values and didn't use method of signatures
+                case 10422: // This is my assembly build, because i have set const values and didn't use method of signatures
                     positionPlayers = 0x2F3DB44;
                     statePlayers = 0x3EF8CC;
                     teamStatePlayers = 0x2143DC;

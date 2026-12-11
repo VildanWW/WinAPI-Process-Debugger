@@ -5,9 +5,9 @@ namespace External_Cheat {
 	namespace Core {
 		class ProcessHandler {
 		private:
-			HANDLE hProcess;
-			DWORD procId;
-			HWND hwnd;
+			HANDLE hProcess = nullptr;
+			DWORD procId = 0;
+			HWND hwnd = nullptr;
 
 			uintptr_t FindModuleAddress(DWORD procId, const wchar_t* modName);
 

@@ -6,12 +6,13 @@
 #include "ProcessHandler.h"
 #include "GameDataBus.h"
 #include "Settings.h"
-
+#include "Offsets.h"
 using namespace External_Cheat::Features;
 using namespace External_Cheat::Core;
 using namespace External_Cheat::Settings;
 
 int main() {
+    External_Cheat::Offsets::LoadForBuild(10422);
     ProcessHandler processHandler;
     if (!processHandler.Initializiting()) {
         return -1;
@@ -21,7 +22,7 @@ int main() {
     
     FeatureManager featureManager(&processHandler, &gameDataBus);
 
-    std::thread memoryLoopThread(&EntityManager::MemoryLoop, &entityManager, std::ref(gameDataBus));
+    std::thread memoryLoopThread(&EntityManager::MemoryLoop, &entityManager, &gameDataBus);
     std::thread featuresThread(&FeatureManager::UpdateLoop, &featureManager);
     std::thread featuresFastThread(&FeatureManager::UpdateFastLoop, &featureManager);
 

@@ -13,15 +13,15 @@ namespace External_Cheat {
 	namespace Core {
 		class EntityManager {
 		private:
-			bool IsPlayerActive(int indexPlayer);
+			bool IsPlayerActive(int indexPlayer) noexcept;
 
-			ProcessHandler* handler;
+			ProcessHandler* handler = nullptr;
 
 			unsigned char lastPulse[Data::countPlayers];
 		public:
-			EntityManager(ProcessHandler* processHandler);
+			explicit EntityManager(ProcessHandler* processHandler) noexcept;
 
-			void MemoryLoop(GameDataBus& dataBus);
+			void MemoryLoop(GameDataBus* dataBus);
 
 			Data::GameShapshot GameSnapshotUpdate(int lockedTargetIdx);
 		};

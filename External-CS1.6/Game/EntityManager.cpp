@@ -9,7 +9,7 @@
 
 namespace External_Cheat {
 	namespace Core {
-		bool EntityManager::IsPlayerActive(int indexPlayer) {
+		bool EntityManager::IsPlayerActive(int indexPlayer) noexcept {
 			uintptr_t addr = Offsets::hwBase + Offsets::positionPlayers + (indexPlayer * 0x280) + 0xA0;
 			unsigned char currentByte = 0;
 
@@ -22,15 +22,15 @@ namespace External_Cheat {
 			return false;
 		}
 
-		EntityManager::EntityManager(ProcessHandler* processHandler) : handler(processHandler), lastPulse{ 0 } {}
+		EntityManager::EntityManager(ProcessHandler* processHandler) noexcept : handler(processHandler), lastPulse{ 0 } {}
 
-		void EntityManager::MemoryLoop(GameDataBus& dataBus) {
+		void EntityManager::MemoryLoop(GameDataBus* dataBus) {
 			while (Settings::running.load()) {
-				int currentLockedTarget = dataBus.GetLockedTargetIndex();
+				int currentLockedTarget = dataBus->GetLockedTargetIndex();
 
 				Data::GameShapshot snapshot = GameSnapshotUpdate(currentLockedTarget);
 
-				dataBus.PublishSnapshot(snapshot);
+				dataBus->PublishSnapshot(snapshot);
 				std::this_thread::sleep_for(std::chrono::milliseconds(1));
 			}
 		}
