@@ -2,7 +2,7 @@
 #include "GameStructures.h"
 #include <mutex>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		class GameDataBus {
 		private:

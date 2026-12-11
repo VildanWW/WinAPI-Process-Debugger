@@ -1,7 +1,6 @@
 ﻿#include "ProjectMath.h"
-#include "GameStructures.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
     namespace ProjectMath {
 		bool WorldToScreen(const Vector3& pos, const ViewMatrix& viewMatrix, POINT& out, int w, int h, float& dist) {
 			float clipW = pos.x * viewMatrix.m[3] + pos.y * viewMatrix.m[7] + pos.z * viewMatrix.m[11] + viewMatrix.m[15];

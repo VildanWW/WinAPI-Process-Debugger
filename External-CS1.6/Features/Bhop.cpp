@@ -1,10 +1,12 @@
-﻿#include "Bhop.h"
+﻿#include <thread>
+
+#include "Bhop.h"
 #include "Offsets.h"
 #include "ProcessHandler.h"
 #include <Windows.h>
 #include "Settings.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		Bhop::Bhop() : IBaseFeature(true, true, FeatureID::BunnyHop), jump(0), air(0) {}
 

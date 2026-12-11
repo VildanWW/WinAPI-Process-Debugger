@@ -3,7 +3,7 @@
 #include "Settings.h"
 #include "ProcessHandler.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		RCS::RCS() : IBaseFeature(false, true, FeatureID::NoRecoil) {}
 

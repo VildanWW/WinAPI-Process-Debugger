@@ -5,7 +5,7 @@
 #include "Settings.h"
 #include "Offsets.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 
 		ProcessHandler::ProcessHandler() : hProcess(nullptr), procId(0), hwnd(nullptr) {}
@@ -30,7 +30,7 @@ namespace ProcessDebugger {
 			
 			return true;
 		}
-
+		
 		bool ProcessHandler::Initializiting() {
 
 			if (!AttachToProcess()) return false;

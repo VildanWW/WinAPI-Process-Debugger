@@ -2,14 +2,14 @@
 
 #include "GameStructures.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		class GameDataBus;
 		class ProcessHandler;
 	}
 }
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		class EntityManager {
 		private:

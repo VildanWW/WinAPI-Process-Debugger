@@ -3,7 +3,7 @@
 
 #include "ProjectMath.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Data {
 		struct PlayerData {
 			ProjectMath::Vector3 pos;

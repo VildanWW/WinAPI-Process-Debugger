@@ -7,7 +7,7 @@
 #include "Offsets.h"
 #include "Settings.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		bool EntityManager::IsPlayerActive(int indexPlayer) {
 			uintptr_t addr = Offsets::hwBase + Offsets::positionPlayers + (indexPlayer * 0x280) + 0xA0;

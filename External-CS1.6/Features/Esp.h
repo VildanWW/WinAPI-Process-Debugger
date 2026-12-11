@@ -4,7 +4,7 @@
 
 #pragma comment(lib, "d3d11.lib")
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		class Esp : public IBaseFeature {
 		private:

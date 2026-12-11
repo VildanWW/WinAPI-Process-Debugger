@@ -1,14 +1,14 @@
 ﻿#pragma once
 #include <atomic>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		class ProcessHandler;
 		class GameDataBus;
 	}
 }
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		enum class FeatureID {
 			Unknown,

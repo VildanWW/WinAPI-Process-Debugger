@@ -2,7 +2,7 @@
 
 #include <mutex>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		void GameDataBus::PublishSnapshot(const Data::GameShapshot& snapshot) {
 			*writeBuffer = snapshot;

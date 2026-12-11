@@ -8,7 +8,7 @@
 #include "GameStructures.h"
 #include "ProjectMath.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
         Aimbot::Aimbot() : IBaseFeature(true, false, FeatureID::VectorController) {}
 

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <Windows.h>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Core {
 		class ProcessHandler {
 		private:

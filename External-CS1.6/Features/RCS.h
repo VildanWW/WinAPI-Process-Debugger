@@ -4,7 +4,7 @@
 #include "Memory.h"
 #include <thread>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		class RCS : public IBaseFeature {
 		private:

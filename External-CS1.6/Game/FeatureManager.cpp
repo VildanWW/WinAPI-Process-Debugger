@@ -12,7 +12,7 @@
 #include "Settings.h"
 #include "IBaseFeature.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		FeatureManager::FeatureManager(Core::ProcessHandler* processHandler, Core::GameDataBus* gameDataBus) : processHandler(processHandler), gameDataBus(gameDataBus) {
 			features.push_back(std::make_unique<Bhop>());
@@ -42,13 +42,33 @@ namespace ProcessDebugger {
 
 				if (!Settings::running.load()) break;
 
-                for (const auto& feature : features) {
-                    if (feature->GetEnabled()) {
-                        feature->UpDate();
+                for (int i = 0; i < features.size(); i++) {
+                    if (features[i]->GetEnabled() && features[i]->GetFeatureId() != FeatureID::BunnyHop) {
+                        features[i]->UpDate();
                     }
                 }
+				std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
-			std::this_thread::sleep_for(std::chrono::milliseconds(1));
+		}
+
+		void FeatureManager::UpdateFastLoop() {
+			while (Settings::running.load()) {
+				{
+					std::unique_lock<std::mutex> lock(mtxCycleRun);
+					cvCycleRun.wait(lock, [this]() {
+						return !features.empty() || !Settings::running;
+					});
+				}
+
+				if (!Settings::running.load()) break;
+
+				for (int i = 0; i < features.size(); i++) {
+					if (features[i]->GetEnabled() && features[i]->GetFeatureId() == FeatureID::BunnyHop) {
+						features[i]->UpDate();
+					}
+				}
+				std::this_thread::sleep_for(std::chrono::milliseconds(0));
+			}
 		}
 
 		FeatureManager::~FeatureManager() {};

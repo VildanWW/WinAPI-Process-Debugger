@@ -4,7 +4,7 @@
 #include <condition_variable>
 #include <mutex>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		class IBaseFeature;
 	}
@@ -14,7 +14,7 @@ namespace ProcessDebugger {
 	}
 }
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
 		class FeatureManager {
 		private:
@@ -28,6 +28,7 @@ namespace ProcessDebugger {
 		public:
 			FeatureManager(Core::ProcessHandler* processHandler, Core::GameDataBus* gameDataBus);
 			void UpdateLoop();
+			void UpdateFastLoop();
 			~FeatureManager();
 		};
 	}

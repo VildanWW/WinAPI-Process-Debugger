@@ -7,9 +7,9 @@
 #include "GameDataBus.h"
 #include "Settings.h"
 
-using namespace ProcessDebugger::Features;
-using namespace ProcessDebugger::Core;
-using namespace ProcessDebugger::Settings;
+using namespace External_Cheat::Features;
+using namespace External_Cheat::Core;
+using namespace External_Cheat::Settings;
 
 int main() {
     ProcessHandler processHandler;
@@ -21,8 +21,9 @@ int main() {
     
     FeatureManager featureManager(&processHandler, &gameDataBus);
 
-    std::thread fd(&EntityManager::MemoryLoop, &entityManager, std::ref(gameDataBus));
+    std::thread memoryLoopThread(&EntityManager::MemoryLoop, &entityManager, std::ref(gameDataBus));
     std::thread featuresThread(&FeatureManager::UpdateLoop, &featureManager);
+    std::thread featuresFastThread(&FeatureManager::UpdateFastLoop, &featureManager);
 
     while (running.load()) {
         if (GetAsyncKeyState(VK_END)) {
@@ -34,8 +35,13 @@ int main() {
     if (featuresThread.joinable()) {
         featuresThread.join();
     }
-    if (fd.joinable()) {
-        fd.join();
+
+    if (featuresFastThread.joinable()) {
+        featuresFastThread.join();
+    }
+
+    if (memoryLoopThread.joinable()) {
+        memoryLoopThread.join();
     }
     return 0;
 }

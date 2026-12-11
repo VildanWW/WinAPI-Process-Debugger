@@ -26,7 +26,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
     return DefWindowProcA(hWnd, msg, wParam, lParam);
 }
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
         Esp::Esp() : IBaseFeature(true, true, FeatureID::Visualizer) {}
 

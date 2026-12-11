@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "IBaseFeature.h"
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Features {
         class Bhop : public IBaseFeature {
         private:

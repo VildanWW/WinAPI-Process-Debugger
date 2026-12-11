@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <atomic>
 
-namespace ProcessDebugger {
+namespace External_Cheat {
 	namespace Settings {
 		inline std::atomic<bool> running{ true };
 
